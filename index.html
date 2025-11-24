@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide complet pour migrer une application MVC PDO de XAMPP vers LARAGON, étape par étape pour les débutants.">
+    <meta name="author" content="Jean-Claude Lugo">
+    <meta name="keywords" content="XAMPP, LARAGON, Migration, Guide, Tutoriel, PHP, MVC, PDO, Développement Web">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Language" content="fr">
+    <meta name="theme-color" content="#2563eb">
+    
+    <link rel="shortcut icon" href="images/migration-icon.png" type="image/x-icon">
+
+    <title>Migration XAMPP vers LARAGON - Guide débutant</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(16, 185, 129, 0.9) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .step-card.collapsed {
+            opacity: 0.7;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        .step-content {
+            margin-left: 80px;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            position: relative;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .code-block::before {
+            content: 'CODE';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 60px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #059669;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            border: none;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .alert-info-custom {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .alert-warning-custom {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .alert-success-custom {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 30px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .progress-indicator {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            min-width: 200px;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .progress-step:hover {
+            background: var(--light-bg);
+        }
+
+        .progress-step.active {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            font-weight: 600;
+        }
+
+        .progress-step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-step.active .progress-step-number {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .progress-step.completed .progress-step-number {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--light-bg);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #e2e8f0;
+        }
+
+        .checklist-checkbox {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: var(--secondary-color);
+        }
+
+        .file-tree {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+        }
+
+        .file-tree-item {
+            padding: 5px 0;
+            padding-left: 20px;
+        }
+
+        .file-tree-folder {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .file-tree-file {
+            color: #60a5fa;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .step-content {
+                margin-left: 0;
+            }
+            
+            .progress-indicator {
+                display: none;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border: 3px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #64748b;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .tooltip-custom {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--primary-color);
+            font-weight: 600;
+            border-bottom: 2px dotted var(--primary-color);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+/* ========================================
+   SCROLLBAR PERSONNALISÉE ULTRA-STYLÉE
+   Pour Google Chrome et navigateurs Chromium
+   ======================================== 
+   
+   Auteur: MODE 83 - Formation REMN 2025
+   Description: Scrollbar avec gradient animé, effets 3D et interactions
+   Compatible avec: Chrome, Edge, Opera, Brave, Vivaldi
+   
+   Couleurs utilisées:
+   - Violet/Bleu: #667eea, #764ba2 (Track)
+   - Vert/Cyan: #10b981, #06b6d4 (Thumb Normal)
+   - Vert Clair: #4ade80, #22d3ee (Thumb Hover)
+   - Orange/Rouge: #f59e0b, #ef4444 (Thumb Active)
+*/
+
+/* ========================================
+   CONFIGURATION DE BASE
+   ======================================== */
+
+/* Largeur de la scrollbar */
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+/* ========================================
+   TRACK (Fond de la scrollbar)
+   ======================================== */
+
+::-webkit-scrollbar-track {
+    /* Gradient violet/bleu animé */
+    background: linear-gradient(
+        180deg,
+        #667eea 0%,
+        #764ba2 25%,
+        #667eea 50%,
+        #764ba2 75%,
+        #667eea 100%
+    );
+    /* Taille agrandie pour l'animation */
+    background-size: 100% 300%;
+    /* Animation de défilement du gradient */
+    animation: scrollbarTrackGradient 4s ease-in-out infinite;
+    /* Forme arrondie */
+    border-radius: 10px;
+    /* Marge pour un effet "flottant" */
+    margin: 5px;
+    /* Ombre intérieure pour la profondeur */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   THUMB (Curseur de défilement)
+   ======================================== */
+
+/* État NORMAL */
+::-webkit-scrollbar-thumb {
+    /* Double gradient: reflet + couleur de base */
+    background: 
+        /* Reflet blanc mobile */
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.2) 0%,
+            transparent 20%,
+            transparent 80%,
+            rgba(255, 255, 255, 0.2) 100%
+        ),
+        /* Couleur vert/cyan */
+        linear-gradient(
+            180deg,
+            #10b981 0%,
+            #06b6d4 50%,
+            #10b981 100%
+        );
+    /* Taille des gradients */
+    background-size: 100% 200%, 100% 100%;
+    /* Animations multiples */
+    animation: 
+        scrollbarReflection 2s linear infinite,
+        scrollGlow 1s ease-in-out infinite;
+    /* Forme arrondie */
+    border-radius: 10px;
+    /* Bordure semi-transparente blanche */
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    /* Ombres multiples pour effet 3D */
+    box-shadow: 
+        /* Ombre externe verte (glow) */
+        0 0 10px rgba(16, 185, 129, 0.5),
+        /* Lumière intérieure en haut */
+        inset 0 2px 10px rgba(255, 255, 255, 0.3),
+        /* Ombre intérieure en bas */
+        inset 0 -2px 10px rgba(0, 0, 0, 0.2);
+    /* Transition fluide entre les états */
+    transition: all 0.3s ease;
+}
+
+/* État HOVER (Survol) */
+::-webkit-scrollbar-thumb:hover {
+    /* Double gradient avec reflet plus marqué */
+    background: 
+        /* Reflet blanc plus intense */
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 20%,
+            transparent 80%,
+            rgba(255, 255, 255, 0.3) 100%
+        ),
+        /* Couleur vert clair/cyan */
+        linear-gradient(
+            180deg,
+            #4ade80 0%,
+            #22d3ee 50%,
+            #4ade80 100%
+        );
+    /* Bordure plus visible */
+    border-color: rgba(255, 255, 255, 0.4);
+    /* Ombres amplifiées */
+    box-shadow: 
+        /* Glow vert plus intense */
+        0 0 20px rgba(74, 222, 128, 0.8),
+        /* Glow cyan supplémentaire */
+        0 0 30px rgba(34, 211, 238, 0.6),
+        /* Lumière intérieure renforcée */
+        inset 0 2px 15px rgba(255, 255, 255, 0.5),
+        /* Ombre intérieure plus profonde */
+        inset 0 -2px 15px rgba(0, 0, 0, 0.3);
+    /* Légère augmentation de taille */
+    transform: scale(1.05);
+}
+
+/* État ACTIVE (Pendant le défilement) */
+::-webkit-scrollbar-thumb:active {
+    /* Double gradient avec reflet maximum */
+    background: 
+        /* Reflet très marqué */
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 20%,
+            transparent 80%,
+            rgba(255, 255, 255, 0.4) 100%
+        ),
+        /* Couleur orange/rouge */
+        linear-gradient(
+            180deg,
+            #f59e0b 0%,
+            #ef4444 50%,
+            #f59e0b 100%
+        );
+    /* Bordure encore plus visible */
+    border-color: rgba(255, 255, 255, 0.6);
+    /* Ombres au maximum */
+    box-shadow: 
+        /* Glow orange très intense */
+        0 0 25px rgba(245, 158, 11, 1),
+        /* Glow rouge additionnel */
+        0 0 40px rgba(239, 68, 68, 0.8),
+        /* Lumière intérieure maximale */
+        inset 0 2px 20px rgba(255, 255, 255, 0.6),
+        /* Ombre intérieure profonde */
+        inset 0 -2px 20px rgba(0, 0, 0, 0.4);
+    /* Légère compression */
+    transform: scale(0.95);
+}
+
+/* ========================================
+   CORNER (Coin entre scrollbars)
+   ======================================== */
+
+::-webkit-scrollbar-corner {
+    /* Gradient violet/bleu */
+    background: linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 100%
+    );
+    /* Forme arrondie */
+    border-radius: 10px;
+}
+
+/* ========================================
+   BOUTONS DE DÉFILEMENT
+   ======================================== */
+
+/* Bouton HAUT */
+::-webkit-scrollbar-button:vertical:start:decrement {
+    /* Hauteur du bouton */
+    height: 16px;
+    /* Gradient vert */
+    background: linear-gradient(180deg, #10b981, #059669);
+    /* Arrondi en haut uniquement */
+    border-radius: 10px 10px 0 0;
+    /* Transition fluide */
+    transition: all 0.3s ease;
+    /* Petite ombre */
+    box-shadow: 0 2px 5px rgba(16, 185, 129, 0.3);
+}
+
+/* Bouton HAUT - Hover */
+::-webkit-scrollbar-button:vertical:start:decrement:hover {
+    /* Gradient vert plus clair */
+    background: linear-gradient(180deg, #4ade80, #10b981);
+    /* Ombre plus marquée */
+    box-shadow: 0 4px 10px rgba(74, 222, 128, 0.5);
+}
+
+/* Flèche HAUT */
+::-webkit-scrollbar-button:vertical:start:decrement::after {
+    /* Caractère flèche */
+    content: '▲';
+    /* Centrage */
+    display: block;
+    text-align: center;
+    /* Style */
+    color: white;
+    font-size: 10px;
+    line-height: 16px;
+    /* Ombre pour lisibilité */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Bouton BAS */
+::-webkit-scrollbar-button:vertical:end:increment {
+    /* Hauteur du bouton */
+    height: 16px;
+    /* Gradient vert inversé */
+    background: linear-gradient(180deg, #059669, #10b981);
+    /* Arrondi en bas uniquement */
+    border-radius: 0 0 10px 10px;
+    /* Transition fluide */
+    transition: all 0.3s ease;
+    /* Petite ombre inversée */
+    box-shadow: 0 -2px 5px rgba(16, 185, 129, 0.3);
+}
+
+/* Bouton BAS - Hover */
+::-webkit-scrollbar-button:vertical:end:increment:hover {
+    /* Gradient vert plus clair inversé */
+    background: linear-gradient(180deg, #10b981, #4ade80);
+    /* Ombre plus marquée inversée */
+    box-shadow: 0 -4px 10px rgba(74, 222, 128, 0.5);
+}
+
+/* Flèche BAS */
+::-webkit-scrollbar-button:vertical:end:increment::after {
+    /* Caractère flèche */
+    content: '▼';
+    /* Centrage */
+    display: block;
+    text-align: center;
+    /* Style */
+    color: white;
+    font-size: 10px;
+    line-height: 16px;
+    /* Ombre pour lisibilité */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Boutons - État actif (clic) */
+::-webkit-scrollbar-button:active {
+    /* Effet de compression */
+    transform: scale(0.9);
+    /* Ombre intérieure */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+/* Animation du gradient du track */
+@keyframes scrollbarTrackGradient {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* Animation du reflet sur le thumb */
+@keyframes scrollbarReflection {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
+/* Animation du glow (lueur) */
+@keyframes scrollGlow {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 0 5px rgba(16, 185, 129, 0.3));
+    }
+    50% {
+        filter: brightness(1.2) drop-shadow(0 0 15px rgba(16, 185, 129, 0.6));
+    }
+}
+
+/* ========================================
+   MODE SOMBRE (Optionnel)
+   ======================================== */
+
+/* Ajustements pour le mode sombre du système */
+@media (prefers-color-scheme: dark) {
+    ::-webkit-scrollbar-track {
+        /* Ombre plus profonde en mode sombre */
+        box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        /* Bordure plus visible en mode sombre */
+        border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* ========================================
+   PERSONNALISATION FACILE
+   ======================================== */
+
+/*
+POUR MODIFIER LA LARGEUR:
+::-webkit-scrollbar {
+    width: 20px;  // Changez cette valeur
+}
+
+POUR CHANGER LES COULEURS DU TRACK:
+Modifiez les valeurs hexadécimales dans:
+::-webkit-scrollbar-track { background: ... }
+
+POUR CHANGER LES COULEURS DU THUMB:
+Modifiez les valeurs hexadécimales dans:
+::-webkit-scrollbar-thumb { background: ... }
+
+POUR MODIFIER LA VITESSE D'ANIMATION:
+Dans les propriétés animation, changez la durée:
+animation: scrollbarTrackGradient 2s ... (plus rapide)
+animation: scrollbarTrackGradient 8s ... (plus lent)
+
+POUR DÉSACTIVER LES ANIMATIONS:
+Supprimez ou commentez les lignes:
+animation: ...
+
+POUR DÉSACTIVER LES EFFETS HOVER:
+Supprimez ou commentez:
+::-webkit-scrollbar-thumb:hover { ... }
+
+POUR SUPPRIMER LES BOUTONS HAUT/BAS:
+Ajoutez:
+::-webkit-scrollbar-button {
+    display: none;
+}
+*/
+
+/* ========================================
+   FIN DU FICHIER
+   ======================================== */
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-arrow-left-right"></i> Migration XAMPP → LARAGON
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#introduction">Introduction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#preparation">Préparation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#migration">Migration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#verification">Vérification</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="fade-in"><i class="bi bi-rocket-takeoff"></i> Migrer facilement de XAMPP à LARAGON</h1>
+            <p class="fade-in">Guide complet étape par étape pour débutants</p>
+            <p class="lead">Application MVC avec PDO</p>
+            <button class="btn btn-light btn-lg mt-3" onclick="scrollToSection('introduction')">
+                <i class="bi bi-play-fill"></i> Commencer le guide
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Progress Indicator -->
+        <div class="progress-indicator" id="progressIndicator">
+            <h6 class="mb-3"><i class="bi bi-list-check"></i> Progression</h6>
+            <div class="progress-step" data-step="0">
+                <div class="progress-step-number">1</div>
+                <small>Introduction</small>
+            </div>
+            <div class="progress-step" data-step="1">
+                <div class="progress-step-number">2</div>
+                <small>Pourquoi Laragon</small>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="progress-step-number">3</div>
+                <small>Préparation</small>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="progress-step-number">4</div>
+                <small>Installation</small>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="progress-step-number">5</div>
+                <small>Copie fichiers</small>
+            </div>
+            <div class="progress-step" data-step="5">
+                <div class="progress-step-number">6</div>
+                <small>Base de données</small>
+            </div>
+            <div class="progress-step" data-step="6">
+                <div class="progress-step-number">7</div>
+                <small>Configuration</small>
+            </div>
+            <div class="progress-step" data-step="7">
+                <div class="progress-step-number">8</div>
+                <small>Tests</small>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Introduction -->
+            <section id="introduction">
+                <div class="step-card fade-in" data-step="0">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-info-circle"></i> Introduction à la migration
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>Bienvenue dans ce guide complet pour migrer votre application MVC PDO de <strong>XAMPP</strong> vers <strong>LARAGON</strong>. <br>
+                             Ce tutoriel est spécialement conçu pour les débutants et vous guidera pas à pas dans cette transition.</p>
+                        
+                        <h4 class="mt-4 mb-3"><i class="bi bi-question-circle"></i> Qu'est-ce qu'on va faire ?</h4>
+                        <p>Nous allons transférer votre application web PHP qui fonctionne actuellement sur XAMPP vers un nouvel environnement de développement appelé Laragon, sans perdre aucune donnée ni fonctionnalité.</p>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-lightbulb"></i> À savoir</h5>
+                            <ul class="mb-0">
+                                <li><strong>Temps estimé :</strong> 30 à 60 minutes</li>
+                                <li><strong>Niveau :</strong> Débutant (aucune compétence avancée requise)</li>
+                                <li><strong>Prérequis :</strong> Avoir une application MVC PDO fonctionnelle sur XAMPP</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="mt-4 mb-3"><i class="bi bi-clipboard-check"></i> Ce dont vous aurez besoin</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span>Un ordinateur sous Windows (7, 8, 10 ou 11)</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span>XAMPP actuellement installé avec votre application</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span>Environ 500 Mo d'espace disque disponible</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span>Une connexion Internet pour télécharger Laragon</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span>30 à 60 minutes de temps disponible</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pourquoi Laragon -->
+                <div class="step-card fade-in" data-step="1">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-star"></i> Pourquoi migrer vers Laragon ?
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>Laragon est un environnement de développement moderne qui présente plusieurs avantages par rapport à XAMPP :</p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-lightning-charge"></i>
+                                    </div>
+                                    <h5>Ultra rapide</h5>
+                                    <p>Démarrage en quelques secondes seulement</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-sliders"></i>
+                                    </div>
+                                    <h5>Facile à utiliser</h5>
+                                    <p>Interface intuitive et conviviale</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-gear"></i>
+                                    </div>
+                                    <h5>Configuration automatique</h5>
+                                    <p>Pas besoin de toucher aux fichiers de config</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="text-center">
+                                    <div class="feature-icon">
+                                        <i class="bi bi-link-45deg"></i>
+                                    </div>
+                                    <h5>URLs jolies</h5>
+                                    <p>Accès direct via monprojet.test</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4 mb-3">Comparaison XAMPP vs Laragon</h4>
+                        <table class="table comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Fonctionnalité</th>
+                                    <th><i class="bi bi-box"></i> XAMPP</th>
+                                    <th><i class="bi bi-rocket"></i> LARAGON</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Démarrage</strong></td>
+                                    <td>30-60 secondes</td>
+                                    <td><span class="text-success">2-5 secondes ⚡</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Configuration</strong></td>
+                                    <td>Manuelle (httpd.conf, etc.)</td>
+                                    <td><span class="text-success">Automatique ✅</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>URL d'accès</strong></td>
+                                    <td>localhost/monprojet</td>
+                                    <td><span class="text-success">monprojet.test 🌐</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Virtual Hosts</strong></td>
+                                    <td>Configuration complexe</td>
+                                    <td><span class="text-success">Automatique ✅</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Certificats SSL</strong></td>
+                                    <td>Difficile à configurer</td>
+                                    <td><span class="text-success">Un clic 🔒</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Taille</strong></td>
+                                    <td>~150 Mo</td>
+                                    <td><span class="text-success">~30 Mo léger 📦</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> En résumé</h5>
+                            <p class="mb-0">Laragon est plus rapide, plus simple et plus moderne que XAMPP. <br> 
+                                C'est l'outil idéal pour développer vos applications PHP en 2025 !</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Préparation -->
+            <section id="preparation">
+                <div class="step-card fade-in" data-step="2">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-folder2-open"></i> Étape 1 : Préparation - Localiser vos fichiers
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>Avant de commencer la migration, nous devons localiser où se trouvent vos fichiers d'application actuels.</p>
+
+                        <h4 class="mt-4 mb-3"><i class="bi bi-1-circle"></i> Trouver le dossier de votre application</h4>
+                        <p>Votre application se trouve dans le dossier <code>htdocs</code> de XAMPP :</p>
+
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+C:\xampp\htdocs\<span style="color: #fbbf24;">mon_application_mvc</span>
+                        </div>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-info-circle"></i> Comment y accéder ?</h5>
+                            <ol>
+                                <li>Ouvrez l'<strong>Explorateur de fichiers</strong> Windows (<kbd>Win + E</kbd>)</li>
+                                <li>Naviguez vers le disque <code>C:</code></li>
+                                <li>Ouvrez le dossier <code>xampp</code></li>
+                                <li>Ouvrez le dossier <code>htdocs</code></li>
+                                <li>Vous devriez voir le dossier de votre application</li>
+                            </ol>
+                        </div>
+
+                        <div class="screenshot-placeholder">
+                            <i class="bi bi-image" style="font-size: 3rem;"></i>
+                            <img src="images/htdocs.png" alt="Capture d'écran : Explorateur Windows montrant C:\xampp\htdocs" loading="lazy">
+                            <p class="mt-3">Capture d'écran : Explorateur Windows montrant C:\xampp\htdocs</p>
+                        </div>
+
+                        <h4 class="mt-4 mb-3"><i class="bi bi-2-circle"></i> Identifier la structure de votre projet</h4>
+                        <p>Votre application MVC PDO devrait avoir une structure similaire à celle-ci :</p>
+
+                        <div class="file-tree">
+<span class="file-tree-folder">📁 mon_application_mvc/</span>
+<div class="file-tree-item">
+    <span class="file-tree-folder">📁 app/</span>
+    <div class="file-tree-item">
+        <span class="file-tree-folder">📁 controllers/</span>
+        <div class="file-tree-item"><span class="file-tree-file">📄 HomeController.php</span></div>
+        <div class="file-tree-item"><span class="file-tree-file">📄 UserController.php</span></div>
+    </div>
+    <div class="file-tree-item">
+        <span class="file-tree-folder">📁 models/</span>
+        <div class="file-tree-item"><span class="file-tree-file">📄 User.php</span></div>
+        <div class="file-tree-item"><span class="file-tree-file">📄 Database.php</span></div>
+    </div>
+    <div class="file-tree-item">
+        <span class="file-tree-folder">📁 views/</span>
+        <div class="file-tree-item"><span class="file-tree-file">📄 home.php</span></div>
+        <div class="file-tree-item"><span class="file-tree-file">📄 users.php</span></div>
+    </div>
+</div>
+<div class="file-tree-item">
+    <span class="file-tree-folder">📁 public/</span>
+    <div class="file-tree-item">
+        <span class="file-tree-folder">📁 css/</span>
+        <span class="file-tree-folder">📁 js/</span>
+        <span class="file-tree-folder">📁 images/</span>
+        <div class="file-tree-item"><span class="file-tree-file">📄 index.php</span></div>
+    </div>
+</div>
+<div class="file-tree-item">
+    <span class="file-tree-folder">📁 config/</span>
+    <div class="file-tree-item"><span class="file-tree-file">📄 config.php</span></div>
+    <div class="file-tree-item"><span class="file-tree-file">📄 database.php</span></div>
+</div>
+<div class="file-tree-item"><span class="file-tree-file">📄 .htaccess</span></div>
+<div class="file-tree-item"><span class="file-tree-file">📄 README.md</span></div>
+                        </div>
+
+                        <div class="alert-custom alert-warning-custom">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Important !</h5>
+                            <p>Notez bien le nom exact de votre dossier d'application. Nous en aurons besoin plus tard. Par exemple : <code>mon_application_mvc</code></p>
+                        </div>
+
+                        <h4 class="mt-4 mb-3"><i class="bi bi-3-circle"></i> Exporter votre base de données</h4>
+                        <p>Nous allons maintenant sauvegarder votre base de données depuis phpMyAdmin de XAMPP :</p>
+
+                        <ol class="mt-3">
+                            <li class="mb-3">
+                                <strong>Démarrez XAMPP</strong>
+                                <ul>
+                                    <li>Ouvrez le panneau de contrôle XAMPP</li>
+                                    <li>Démarrez <span class="badge bg-success">Apache</span> et <span class="badge bg-success">MySQL</span></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Ouvrez phpMyAdmin</strong>
+                                <ul>
+                                    <li>Cliquez sur le bouton <button class="btn btn-sm btn-secondary">Admin</button> à côté de MySQL</li>
+                                    <li>Ou allez sur : <a href="http://localhost:90/phpmyadmin" target="_blank">http://localhost:90/phpmyadmin</a></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Sélectionnez votre base de données</strong>
+                                <ul>
+                                    <li>Dans la colonne de gauche, cliquez sur le nom de votre base de données</li>
+                                    <li>Exemple : <code>salon_tasks</code></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Exportez la base</strong>
+                                <ul>
+                                    <li>Cliquez sur l'onglet <strong>"Exporter"</strong> en haut</li>
+                                    <li>Choisissez la méthode : <strong>"Rapide"</strong></li>
+                                    <li>Format : <strong>"SQL"</strong></li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-primary">Exécuter</button></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Sauvegardez le fichier</strong>
+                                <ul>
+                                    <li>Un fichier <code>salon_tasks.sql</code> sera téléchargé</li>
+                                    <li>Placez-le dans un endroit sûr (Bureau, par exemple)</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder">
+                            <img src="images/fichier-sql.png" alt="Capture d'écran : Interface d'exportation de phpMyAdmin" loading="lazy">
+                            <i class="bi bi-database" style="font-size: 3rem;"></i>
+                            <p class="mt-3">Capture d'écran : Interface d'exportation de phpMyAdmin</p>
+                        </div>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> Vérification</h5>
+                            <p class="mb-0">À ce stade, vous devriez avoir :</p>
+                            <ul class="mt-2 mb-0">
+                                <li>✅ Localisé le dossier de votre application dans <code>C:\xampp\htdocs\</code></li>
+                                <li>✅ Un fichier <code>.sql</code> de votre base de données sauvegardé</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Installation Laragon -->
+                <div class="step-card fade-in" data-step="3">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-download"></i> Étape 2 : Télécharger et installer Laragon
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <h4 class="mb-3"><i class="bi bi-1-circle"></i> Télécharger Laragon</h4>
+                        <p>Rendez-vous sur le site officiel de Laragon pour télécharger la dernière version :</p>
+
+                        <div class="text-center my-4">
+                            <a href="https://laragon.org/download/" target="_blank" class="btn btn-primary-custom btn-custom btn-lg">
+                                <i class="bi bi-download"></i> Télécharger Laragon
+                            </a>
+                            <p class="mt-2 text-muted">Version recommandée : Laragon Full (avec PHP, MySQL, Apache)</p>
+                        </div>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-info-circle"></i> Quelle version choisir ?</h5>
+                            <p>Téléchargez <strong>Laragon Full</strong> qui contient déjà :</p>
+                            <ul class="mb-0">
+                                <li>Apache (serveur web)</li>
+                                <li>MySQL (base de données)</li>
+                                <li>PHP (langage de programmation)</li>
+                                <li>phpMyAdmin (gestion de bases de données)</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-2-circle"></i> Arrêter XAMPP (très important !)</h4>
+                        <p>Avant d'installer Laragon, vous DEVEZ arrêter XAMPP pour éviter les conflits de ports :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Ouvrez le panneau XAMPP</strong>
+                                <div class="code-block">C:\xampp\xampp-control.exe</div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Arrêtez tous les services</strong>
+                                <ul>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-danger">Stop</button> pour Apache</li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-danger">Stop</button> pour MySQL</li>
+                                    <li>Fermez le panneau XAMPP</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="alert-custom alert-warning-custom">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Attention !</h5>
+                            <p class="mb-0">Si vous ne fermez pas XAMPP, Laragon ne pourra pas démarrer correctement car les deux utilisent les mêmes ports (80 et 3306).</p>
+                            <p>D'ailleurs, c'est la raison pour laquelle, j'ai choisi le port 90 pour XAMMP :)</p>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-3-circle"></i> Installer Laragon</h4>
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Lancez le fichier téléchargé</strong>
+                                <ul>
+                                    <li>Double-cliquez sur <code>laragon-wamp.exe</code></li>
+                                    <li>Cliquez sur <strong>"Oui"</strong> si Windows vous demande l'autorisation</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Suivez l'assistant d'installation</strong>
+                                <ul>
+                                    <li>Langue : <strong>Français</strong></li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-primary">Suivant</button></li>
+                                    <li>Acceptez les conditions : ✅</li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-primary">Suivant</button></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Choisissez le dossier d'installation</strong>
+                                <div class="alert-custom alert-info-custom">
+                                    <p><strong>Recommandation :</strong> Gardez le chemin par défaut</p>
+                                    <div class="code-block">C:\laragon</div>
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Options d'installation</strong>
+                                <ul>
+                                    <li>✅ Démarrer automatiquement au lancement de Windows</li>
+                                    <li>✅ Ajouter un raccourci sur le Bureau</li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-primary">Suivant</button></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Installation en cours</strong>
+                                <ul>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-success">Installer</button></li>
+                                    <li>Attendez quelques minutes (2-5 minutes)</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Fin de l'installation</strong>
+                                <ul>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-success">Terminer</button></li>
+                                    <li>Laragon se lance automatiquement</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder">
+                            <i class="bi bi-window" style="font-size: 3rem;"></i>
+                            <p class="mt-3">Capture d'écran : Interface d'installation de Laragon</p>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-4-circle"></i> Premier démarrage de Laragon</h4>
+                        <p>Une fois Laragon installé, voici comment le démarrer :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Ouvrez Laragon</strong>
+                                <ul>
+                                    <li>Double-cliquez sur l'icône Laragon sur votre Bureau</li>
+                                    <li>Ou cherchez "Laragon" dans le menu Démarrer</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Démarrez tous les services</strong>
+                                <ul>
+                                    <li>Dans l'interface Laragon, cliquez sur <button class="btn btn-sm btn-success">Démarrer tout</button></li>
+                                    <li>Les services Apache et MySQL vont démarrer (quelques secondes)</li>
+                                    <li>Les indicateurs deviennent verts ✅</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> Vérification rapide</h5>
+                            <p>Pour vérifier que Laragon fonctionne correctement :</p>
+                            <ol class="mb-0">
+                                <li>Dans Laragon, cliquez sur <strong>"Menu"</strong> → <strong>"www"</strong></li>
+                                <li>Votre navigateur s'ouvre et affiche la page d'accueil de Laragon</li>
+                                <li>Vous devriez voir : "Laragon - It just works!"</li>
+                            </ol>
+                        </div>
+
+                        <div class="text-center my-4">
+                            <button class="btn btn-primary-custom btn-custom" onclick="window.open('http://localhost', '_blank')">
+                                <i class="bi bi-box-arrow-up-right"></i> Tester : Ouvrir localhost
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Migration -->
+            <section id="migration">
+                <div class="step-card fade-in" data-step="4">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-files"></i> Étape 3 : Copier vos fichiers vers Laragon
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>Maintenant que Laragon est installé, nous allons y copier votre application.</p>
+
+                        <h4 class="mb-3"><i class="bi bi-1-circle"></i> Accéder au dossier de Laragon</h4>
+                        <p>Dans Laragon, il existe un dossier spécial où vous devez placer vos projets :</p>
+
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+C:\laragon\www\
+                        </div>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-info-circle"></i> Astuce Laragon</h5>
+                            <p class="mb-0">Pour ouvrir rapidement ce dossier depuis Laragon :</p>
+                            <ol class="mt-2 mb-0">
+                                <li>Cliquez sur <strong>"Menu"</strong> dans Laragon</li>
+                                <li>Cliquez sur <strong>"www"</strong></li>
+                                <li>L'explorateur Windows s'ouvre directement dans <code>C:\laragon\www\</code></li>
+                            </ol>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-2-circle"></i> Copier votre application</h4>
+                        <p>Maintenant, nous allons copier votre dossier d'application de XAMPP vers Laragon :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Ouvrez deux fenêtres de l'explorateur Windows</strong>
+                                <ul>
+                                    <li><strong>Fenêtre 1 :</strong> <code>C:\xampp\htdocs\</code> (votre ancien dossier)</li>
+                                    <li><strong>Fenêtre 2 :</strong> <code>C:\laragon\www\</code> (votre nouveau dossier)</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Copiez votre dossier d'application</strong>
+                                <ul>
+                                    <li>Dans la fenêtre XAMPP, faites un <strong>clic droit</strong> sur votre dossier (ex: <code>mon_application_mvc</code>)</li>
+                                    <li>Choisissez <strong>"Copier"</strong> (<kbd>Ctrl + C</kbd>)</li>
+                                    <li>Allez dans la fenêtre Laragon (<code>C:\laragon\www\</code>)</li>
+                                    <li>Faites un <strong>clic droit</strong> dans l'espace vide</li>
+                                    <li>Choisissez <strong>"Coller"</strong> (<kbd>Ctrl + V</kbd>)</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Attendez la fin de la copie</strong>
+                                <ul>
+                                    <li>Selon la taille de votre projet, cela peut prendre quelques secondes à quelques minutes</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder">
+                            <i class="bi bi-folder2-open" style="font-size: 3rem;"></i>
+                            <p class="mt-3">Capture d'écran : Dossiers côte à côte pour la copie</p>
+                        </div>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> Vérification</h5>
+                            <p>Après la copie, vous devriez avoir :</p>
+                            <div class="code-block">
+C:\laragon\www\<span style="color: #fbbf24;">mon_application_mvc</span>\
+    📁 app\
+    📁 public\
+    📁 config\
+    📄 .htaccess
+    📄 ...
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-3-circle"></i> Créer un hôte virtuel (Virtual Host)</h4>
+                        <p>Laragon va créer automatiquement une URL jolie pour votre application !</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Dans Laragon, faites un clic droit</strong> sur l'icône Laragon (dans la fenêtre principale)
+                            </li>
+                            <li class="mb-3">
+                                <strong>Menu</strong> → <strong>Apache</strong> → <strong>sites-enabled</strong> → <strong>Ajouter...</strong>
+                            </li>
+                            <li class="mb-3">
+                                Ou plus simple : Dans Laragon, cliquez sur <strong>"Menu"</strong> → <strong>"Virtual Hosts"</strong> → <strong>"Ajouter"</strong>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Entrez le nom de votre application</strong>
+                                <div class="code-block">mon_application_mvc</div>
+                                <p class="text-muted mt-2"><small>Utilisez le même nom que votre dossier, sans espaces</small></p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Laragon crée automatiquement l'URL</strong>
+                                <div class="code-block">http://mon_application_mvc.test</div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Redémarrez les services</strong>
+                                <ul>
+                                    <li>Dans Laragon, cliquez sur <button class="btn btn-sm btn-warning">Arrêter tout</button></li>
+                                    <li>Puis cliquez sur <button class="btn btn-sm btn-success">Démarrer tout</button></li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-magic"></i> Magie de Laragon !</h5>
+                            <p class="mb-0">En fait, c'est encore plus simple ! <br>
+                                 Laragon détecte automatiquement les nouveaux dossiers dans <code>www\</code> et crée les Virtual Hosts tout seul. <br>
+                                  Il suffit juste de redémarrer Apache ! 🎉</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Importation BDD -->
+                <div class="step-card fade-in" data-step="5">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-database-fill-up"></i> Étape 4 : Importer votre base de données
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>Nous allons maintenant transférer votre base de données de XAMPP vers Laragon.</p>
+
+                        <h4 class="mb-3"><i class="bi bi-1-circle"></i> Accéder à phpMyAdmin de Laragon</h4>
+                        <p>Laragon possède son propre phpMyAdmin. Voici comment y accéder :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Dans Laragon, cliquez sur "Menu"</strong> → <strong>"phpMyAdmin"</strong>
+                            </li>
+                            <li class="mb-3">
+                                Ou ouvrez votre navigateur et allez sur :
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+http://localhost/phpmyadmin
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Connexion :</strong>
+                                <ul>
+                                    <li>Utilisateur : <code>root</code></li>
+                                    <li>Mot de passe : <em>(laissez vide)</em></li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-primary">Connexion</button></li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="text-center my-4">
+                            <button class="btn btn-primary-custom btn-custom" onclick="window.open('http://localhost/phpmyadmin', '_blank')">
+                                <i class="bi bi-box-arrow-up-right"></i> Ouvrir phpMyAdmin
+                            </button>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-2-circle"></i> Créer une nouvelle base de données</h4>
+                        <p>Avant d'importer vos données, nous devons créer une base de données vide :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                Dans phpMyAdmin, cliquez sur <strong>"Nouvelle base de données"</strong> dans le menu de gauche
+                            </li>
+                            <li class="mb-3">
+                                <strong>Nom de la base de données :</strong>
+                                <div class="alert-custom alert-warning-custom">
+                                    <p><i class="bi bi-exclamation-triangle"></i> <strong>Important :</strong> Utilisez le MÊME nom que votre ancienne base de données XAMPP !</p>
+                                    <p class="mb-0">Exemple : Si votre base s'appelait <code>salon_tasks</code>, utilisez exactement le même nom.</p>
+                                </div>
+                                <input type="text" class="form-control mt-2" placeholder="Entrez le nom de votre base de données" id="dbName">
+                            </li>
+                            <li class="mb-3">
+                                <strong>Interclassement :</strong> Choisissez <code>utf8mb4_general_ci</code> (recommandé)
+                            </li>
+                            <li class="mb-3">
+                                Cliquez sur <button class="btn btn-sm btn-success">Créer</button>
+                            </li>
+                        </ol>
+
+                        <div class="screenshot-placeholder">
+                            <i class="bi bi-database-add" style="font-size: 3rem;"></i>
+                            <p class="mt-3">Capture d'écran : Création d'une nouvelle base de données dans phpMyAdmin</p>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-3-circle"></i> Importer le fichier SQL</h4>
+                        <p>Maintenant, nous allons importer vos données sauvegardées depuis XAMPP :</p>
+
+                        <ol>
+                            <li class="mb-3">
+                                <strong>Sélectionnez votre base de données</strong>
+                                <ul>
+                                    <li>Dans le menu de gauche de phpMyAdmin</li>
+                                    <li>Cliquez sur le nom de la base que vous venez de créer</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Cliquez sur l'onglet "Importer"</strong> en haut de la page
+                            </li>
+                            <li class="mb-3">
+                                <strong>Choisissez votre fichier SQL</strong>
+                                <ul>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-secondary">Choisir un fichier</button></li>
+                                    <li>Naviguez jusqu'à votre fichier <code>.sql</code> exporté de XAMPP</li>
+                                    <li>Sélectionnez-le et cliquez sur <strong>"Ouvrir"</strong></li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Options d'importation</strong>
+                                <ul>
+                                    <li>Format : <strong>SQL</strong> (déjà sélectionné)</li>
+                                    <li>Laissez toutes les autres options par défaut</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Lancez l'importation</strong>
+                                <ul>
+                                    <li>Faites défiler jusqu'en bas de la page</li>
+                                    <li>Cliquez sur <button class="btn btn-sm btn-success">Exécuter</button></li>
+                                    <li>Attendez quelques secondes (selon la taille de votre base)</li>
+                                </ul>
+                            </li>
+                            <li class="mb-3">
+                                <strong>Confirmation</strong>
+                                <ul>
+                                    <li>Un message vert devrait apparaître : <span class="text-success">"✓ L'importation a réussi"</span></li>
+                                    <li>Vos tables devraient maintenant apparaître dans le menu de gauche</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> Vérification rapide</h5>
+                            <p>Pour vérifier que tout s'est bien passé :</p>
+                            <ol class="mb-0">
+                                <li>Cliquez sur une de vos tables dans le menu de gauche</li>
+                                <li>Cliquez sur l'onglet "Afficher"</li>
+                                <li>Vous devriez voir vos données !</li>
+                            </ol>
+                        </div>
+
+                        <div class="alert-custom alert-warning-custom mt-4">
+                            <h5><i class="bi bi-exclamation-triangle"></i> En cas d'erreur</h5>
+                            <p>Si l'importation échoue :</p>
+                            <ul class="mb-0">
+                                <li><strong>Erreur de taille maximale :</strong> Votre fichier SQL est trop gros
+                                    <ul>
+                                        <li>Solution : Modifiez les paramètres PHP ou importez par parties</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Erreur de syntaxe :</strong> Vérifiez que votre fichier SQL n'est pas corrompu</li>
+                                <li><strong>Base déjà existante :</strong> Supprimez l'ancienne base et recréez-la</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuration -->
+                <div class="step-card fade-in" data-step="6">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-gear-fill"></i> Étape 5 : Configurer votre application
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>La dernière étape consiste à mettre à jour les fichiers de configuration de votre application pour qu'elle fonctionne avec Laragon.</p>
+
+                        <h4 class="mb-3"><i class="bi bi-1-circle"></i> Ouvrir votre projet dans un éditeur</h4>
+                        <p>Vous allez avoir besoin d'un éditeur de code. Voici quelques options :</p>
+
+                        <div class="row mt-3">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h5>Visual Studio Code</h5>
+                                    <p class="text-muted"><small>Gratuit, puissant et populaire</small></p>
+                                    <a href="https://code.visualstudio.com/" target="_blank" class="btn btn-sm btn-outline-primary">Télécharger</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h5>Notepad++</h5>
+                                    <p class="text-muted"><small>Simple et léger</small></p>
+                                    <a href="https://notepad-plus-plus.org/" target="_blank" class="btn btn-sm btn-outline-primary">Télécharger</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h5>Sublime Text</h5>
+                                    <p class="text-muted"><small>Rapide et élégant</small></p>
+                                    <a href="https://www.sublimetext.com/" target="_blank" class="btn btn-sm btn-outline-primary">Télécharger</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-lightbulb"></i> Astuce Laragon</h5>
+                            <p class="mb-0">Depuis Laragon, vous pouvez ouvrir directement votre projet dans un éditeur :</p>
+                            <ul class="mt-2 mb-0">
+                                <li>Clic droit sur votre projet dans Laragon</li>
+                                <li>Choisir "Ouvrir avec..." puis votre éditeur</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-2-circle"></i> Localiser votre fichier de configuration</h4>
+                        <p>Dans votre application MVC, le fichier de configuration de la base de données se trouve généralement ici :</p>
+
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+C:\laragon\www\mon_application_mvc\config\database.php
+<span style="color: #64748b;">ou</span>
+C:\laragon\www\mon_application_mvc\config\config.php
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-3-circle"></i> Mettre à jour la configuration</h4>
+                        <p>Ouvrez votre fichier de configuration et cherchez les paramètres de connexion à la base de données. Ils ressemblent généralement à ceci :</p>
+
+                        <h5 class="mt-4 mb-3"><strong>❌ AVANT (configuration XAMPP) :</strong></h5>
+                        <div class="code-block">
+                            <pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+<span style="color: #64748b;">// Configuration XAMPP (ancienne)</span>
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_HOST'</span>, <span style="color: #4ade80;">'localhost'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_NAME'</span>, <span style="color: #4ade80;">'ma_base_mvc'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_USER'</span>, <span style="color: #4ade80;">'root'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_PASS'</span>, <span style="color: #4ade80;">''</span>);
+
+<span style="color: #64748b;">// Ou sous forme de tableau</span>
+<span style="color: #fbbf24;">$config</span> = [
+    <span style="color: #4ade80;">'host'</span> => <span style="color: #4ade80;">'localhost'</span>,
+    <span style="color: #4ade80;">'dbname'</span> => <span style="color: #4ade80;">'ma_base_mvc'</span>,
+    <span style="color: #4ade80;">'username'</span> => <span style="color: #4ade80;">'root'</span>,
+    <span style="color: #4ade80;">'password'</span> => <span style="color: #4ade80;">''</span>
+];
+</pre>
+                        </div>
+
+                        <h5 class="mt-4 mb-3"><strong>✅ APRÈS (configuration Laragon) :</strong></h5>
+                        <div class="code-block">
+                            <pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+<span style="color: #64748b;">// Configuration LARAGON (nouvelle)</span>
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_HOST'</span>, <span style="color: #4ade80;">'localhost'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_NAME'</span>, <span style="color: #4ade80;">'ma_base_mvc'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_USER'</span>, <span style="color: #4ade80;">'root'</span>);
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'DB_PASS'</span>, <span style="color: #4ade80;">''</span>); <span style="color: #64748b;">// Toujours vide avec Laragon !</span>
+
+<span style="color: #64748b;">// Ou sous forme de tableau</span>
+<span style="color: #fbbf24;">$config</span> = [
+    <span style="color: #4ade80;">'host'</span> => <span style="color: #4ade80;">'localhost'</span>,
+    <span style="color: #4ade80;">'dbname'</span> => <span style="color: #4ade80;">'ma_base_mvc'</span>,
+    <span style="color: #4ade80;">'username'</span> => <span style="color: #4ade80;">'root'</span>,
+    <span style="color: #4ade80;">'password'</span> => <span style="color: #4ade80;">''</span> <span style="color: #64748b;">// Toujours vide avec Laragon !</span>
+];
+</pre>
+                        </div>
+
+                        <div class="alert-custom alert-success-custom">
+                            <h5><i class="bi bi-check-circle"></i> Bonne nouvelle !</h5>
+                            <p class="mb-0">Dans 99% des cas, vous n'avez <strong>RIEN à changer</strong> ! <br> Les paramètres sont les mêmes que XAMPP. <br> Laragon utilise aussi <code>root</code> sans mot de passe pour MySQL. 🎉</p>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-4-circle"></i> Vérifier les chemins absolus (si applicable)</h4>
+                        <p>Si votre application utilise des chemins absolus, vous devrez peut-être les mettre à jour :</p>
+
+                        <div class="code-block">
+                            <pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+<span style="color: #64748b;">// ❌ AVANT (chemin XAMPP)</span>
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'ROOT_PATH'</span>, <span style="color: #4ade80;">'C:/xampp/htdocs/mon_application_mvc/'</span>);
+
+<span style="color: #64748b;">// ✅ APRÈS (chemin Laragon)</span>
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'ROOT_PATH'</span>, <span style="color: #4ade80;">'C:/laragon/www/mon_application_mvc/'</span>);
+
+<span style="color: #64748b;">// ✨ MIEUX : Utiliser des chemins relatifs</span>
+<span style="color: #c084fc;">define</span>(<span style="color: #4ade80;">'ROOT_PATH'</span>, __DIR__ . <span style="color: #4ade80;">'/'</span>);
+                        
+</pre>
+</div>
+
+                        <div class="alert-custom alert-warning-custom">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Important</h5>
+                            <p class="mb-0">Si votre application utilise des chemins relatifs (comme <code>__DIR__</code>, <code>dirname(__FILE__)</code>), vous n'avez rien à modifier ! C'est la meilleure pratique.</p>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-5-circle"></i> Sauvegarder les modifications</h4>
+                        <ol>
+                            <li>Dans votre éditeur de code, sauvegardez le fichier (<kbd>Ctrl + S</kbd>)</li>
+                            <li>Fermez l'éditeur</li>
+                        </ol>
+
+                        <div class="alert-custom alert-success-custom mt-4">
+                            <h5><i class="bi bi-check-circle"></i> Configuration terminée !</h5>
+                            <p class="mb-0">Votre application est maintenant configurée pour fonctionner avec Laragon. Passons aux tests ! 🚀</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vérification -->
+            <section id="verification">
+                <div class="step-card fade-in" data-step="7">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <h2 class="step-title">
+                            <i class="bi bi-check2-all"></i> Étape 6 : Tester votre application
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <p>C'est le moment de vérité ! Nous allons tester que votre application fonctionne correctement sur Laragon.</p>
+
+                        <h4 class="mb-3"><i class="bi bi-1-circle"></i> Accéder à votre application</h4>
+                        <p>Ouvrez votre navigateur et allez à l'adresse suivante :</p>
+
+                        <div class="code-block">
+                            <button class="copy-btn" onclick="copyCode(this)">Copier</button>
+http://<span style="color: #fbbf24;">mon_application_mvc</span>.test
+                        </div>
+
+                        <p class="mt-3"><small class="text-muted">Remplacez <code>mon_application_mvc</code> par le nom exact de votre dossier</small></p>
+
+                        <div class="alert-custom alert-info-custom">
+                            <h5><i class="bi bi-magic"></i> URLs alternatives</h5>
+                            <p>Vous pouvez aussi accéder à votre application via :</p>
+                            <ul class="mb-0">
+                                <li><code>http://localhost/mon_application_mvc</code></li>
+                                <li><code>http://mon_application_mvc.test</code> (plus joli !)</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-2-circle"></i> Checklist de vérification</h4>
+                        <p>Vérifiez tous ces points pour vous assurer que tout fonctionne correctement :</p>
+
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>La page d'accueil s'affiche</strong> - Pas d'erreur 404</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Le CSS est chargé</strong> - Le design est correct</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Les images s'affichent</strong> - Pas d'icônes cassées</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>JavaScript fonctionne</strong> - Les interactions sont opérationnelles</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Connexion à la BDD</strong> - Les données s'affichent</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Formulaires fonctionnent</strong> - Vous pouvez soumettre des données</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Navigation fonctionne</strong> - Tous les liens marchent</span>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" class="checklist-checkbox">
+                            <span><strong>Pas d'erreurs PHP</strong> - Pas de messages d'erreur visibles</span>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-3-circle"></i> Résolution des problèmes courants</h4>
+
+                        <div class="accordion" id="troubleshootingAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#error1">
+                                        <i class="bi bi-exclamation-circle me-2"></i> Erreur 404 - Page non trouvée
+                                    </button>
+                                </h2>
+                                <div id="error1" class="accordion-collapse collapse show" data-bs-parent="#troubleshootingAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Causes possibles :</strong>
+                                        <ul>
+                                            <li>Le Virtual Host n'est pas correctement configuré</li>
+                                            <li>Apache n'a pas redémarré</li>
+                                        </ul>
+                                        <strong>Solutions :</strong>
+                                        <ol>
+                                            <li>Vérifiez que votre dossier est bien dans <code>C:\laragon\www\</code></li>
+                                            <li>Redémarrez Apache dans Laragon</li>
+                                            <li>Essayez <code>http://localhost/mon_application_mvc</code></li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#error2">
+                                        <i class="bi bi-exclamation-circle me-2"></i> Erreur de connexion à la base de données
+                                    </button>
+                                </h2>
+                                <div id="error2" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Message d'erreur :</strong> <code>SQLSTATE[HY000] [1045] Access denied</code>
+                                        <br><br>
+                                        <strong>Solutions :</strong>
+                                        <ol>
+                                            <li>Vérifiez que MySQL est démarré dans Laragon</li>
+                                            <li>Vérifiez le nom de la base dans <code>config/database.php</code></li>
+                                            <li>Vérifiez que la base existe dans phpMyAdmin</li>
+                                            <li>Assurez-vous que username = <code>root</code> et password = <code>''</code></li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#error3">
+                                        <i class="bi bi-exclamation-circle me-2"></i> CSS et images ne se chargent pas
+                                    </button>
+                                </h2>
+                                <div id="error3" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Causes possibles :</strong>
+                                        <ul>
+                                            <li>Chemins absolus incorrects</li>
+                                            <li>Problème avec le fichier <code>.htaccess</code></li>
+                                        </ul>
+                                        <strong>Solutions :</strong>
+                                        <ol>
+                                            <li>Vérifiez vos chemins CSS/JS (utilisez des chemins relatifs)</li>
+                                            <li>Vérifiez que <code>mod_rewrite</code> est activé</li>
+                                            <li>Ouvrez la console du navigateur (<kbd>F12</kbd>) pour voir les erreurs</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#error4">
+                                        <i class="bi bi-exclamation-circle me-2"></i> Page blanche / Erreur 500
+                                    </button>
+                                </h2>
+                                <div id="error4" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Solutions :</strong>
+                                        <ol>
+                                            <li>Activez l'affichage des erreurs PHP :
+                                                <div class="code-block mt-2">
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+                                                </div>
+                                            </li>
+                                            <li>Vérifiez les logs d'erreur dans Laragon : <code>Menu > Apache > error.log</code></li>
+                                            <li>Vérifiez les permissions des fichiers</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-3"><i class="bi bi-4-circle"></i> Optimisations finales</h4>
+                        <p>Une fois que tout fonctionne, voici quelques optimisations que vous pouvez faire :</p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5><i class="bi bi-lock"></i> Activer SSL (HTTPS)</h5>
+                                        <p>Dans Laragon :</p>
+                                        <ul>
+                                            <li>Clic droit sur votre projet</li>
+                                            <li>Apache > SSL > Activer</li>
+                                            <li>Accès via <code>https://mon_application_mvc.test</code></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5><i class="bi bi-speedometer2"></i> Activer le cache</h5>
+                                        <p>Pour améliorer les performances :</p>
+                                        <ul>
+                                            <li>Menu > Apache > Modules</li>
+                                            <li>Activer <code>mod_cache</code></li>
+                                            <li>Redémarrer Apache</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-custom alert-success-custom mt-5">
+                            <h5><i class="bi bi-trophy"></i> Félicitations ! 🎉</h5>
+                            <p>Vous avez réussi à migrer votre application MVC PDO de XAMPP vers Laragon !</p>
+                            <p class="mb-0">Votre application est maintenant opérationnelle sur un environnement de développement moderne et performant.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusion -->
+                <div class="step-card fade-in">
+                    <div class="step-header">
+                        <div class="step-number"><i class="bi bi-flag-fill"></i></div>
+                        <h2 class="step-title">
+                            Prochaines étapes et ressources
+                        </h2>
+                    </div>
+                    <div class="step-content">
+                        <h4 class="mb-3">📚 Pour aller plus loin</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="bi bi-book"></i> Documentation Laragon</h5>
+                                        <p>Explorez toutes les fonctionnalités de Laragon</p>
+                                        <a href="https://laragon.org/docs/" target="_blank" class="btn btn-sm btn-outline-primary">Accéder</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5><i class="bi bi-youtube"></i> Tutoriels vidéo</h5>
+                                        <p>Apprenez visuellement avec des tutoriels</p>
+                                        <a href="https://www.youtube.com/results?search_query=laragon+tutorial" target="_blank" class="btn btn-sm btn-outline-primary">YouTube</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4 mb-3">💡 Conseils pour continuer</h4>
+                        <ol>
+                            <li class="mb-2"><strong>Désinstaller XAMPP :</strong> Une fois que tout fonctionne sur Laragon, vous pouvez désinstaller XAMPP pour libérer de l'espace</li>
+                            <li class="mb-2"><strong>Créer des sauvegardes régulières :</strong> Exportez régulièrement votre base de données</li>
+                            <li class="mb-2"><strong>Utiliser Git :</strong> Versionnez votre code avec Git pour un meilleur suivi</li>
+                            <li class="mb-2"><strong>Explorer les outils Laragon :</strong> Laragon intègre Composer, Node.js, Git, etc.</li>
+                        </ol>
+
+                        <h4 class="mt-4 mb-3">🛠️ Outils complémentaires</h4>
+                        <ul>
+                            <li><strong>Composer</strong> : Gestionnaire de dépendances PHP (déjà inclus dans Laragon)</li>
+                            <li><strong>Node.js & npm</strong> : Pour le développement frontend moderne</li>
+                            <li><strong>Git</strong> : Contrôle de version (intégré dans Laragon)</li>
+                            <li><strong>Redis</strong> : Cache et files d'attente (disponible dans Laragon)</li>
+                        </ul>
+
+                        <div class="text-center mt-5 p-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                            <h3><i class="bi bi-heart-fill"></i> Merci d'avoir suivi ce guide !</h3>
+                            <p class="lead">Bon développement avec Laragon !</p>
+                            <p><small>Guide créé pour les stagiaires de MODE 83 - Formation DWWM 2025</small></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Animation au scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Progress indicator
+        function updateProgress() {
+            const steps = document.querySelectorAll('.step-card');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const windowHeight = window.innerHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            steps.forEach((step, index) => {
+                const stepTop = step.offsetTop;
+                const stepHeight = step.offsetHeight;
+                const stepBottom = stepTop + stepHeight;
+
+                if (scrollTop + windowHeight / 2 > stepTop && scrollTop < stepBottom) {
+                    progressSteps[index].classList.add('active');
+                    
+                    // Marquer les étapes précédentes comme complétées
+                    for (let i = 0; i < index; i++) {
+                        progressSteps[i].classList.add('completed');
+                        progressSteps[i].classList.remove('active');
+                    }
+                    
+                    // Retirer active/completed des étapes suivantes
+                    for (let i = index + 1; i < progressSteps.length; i++) {
+                        progressSteps[i].classList.remove('active', 'completed');
+                    }
+                }
+            });
+        }
+
+        // Fonction de scroll fluide
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Back to top button
+        function toggleBackToTop() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        }
+
+        // Copier le code
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const code = codeBlock.innerText.replace('Copier', '').replace('CODE', '').trim();
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.innerText;
+                button.innerText = '✓ Copié !';
+                button.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = '#10b981';
+                }, 2000);
+            });
+        }
+
+        // Gestion des checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.checklist-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const item = this.parentElement;
+                    if (this.checked) {
+                        item.style.background = 'linear-gradient(135deg, #d1fae5, #a7f3d0)';
+                        item.style.opacity = '0.8';
+                    } else {
+                        item.style.background = '#f8fafc';
+                        item.style.opacity = '1';
+                    }
+                });
+            });
+        });
+
+        // Click sur les progress steps
+        document.querySelectorAll('.progress-step').forEach((step, index) => {
+            step.addEventListener('click', function() {
+                const stepCards = document.querySelectorAll('.step-card');
+                if (stepCards[index]) {
+                    stepCards[index].scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Back to top click
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', function() {
+            animateOnScroll();
+            updateProgress();
+            toggleBackToTop();
+        });
+
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            updateProgress();
+        });
+
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animation initiale
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                animateOnScroll();
+            }, 100);
+        });
+
+        // Collapsible step cards
+        document.querySelectorAll('.step-card').forEach(card => {
+            const header = card.querySelector('.step-header');
+            header.style.cursor = 'pointer';
+            
+            header.addEventListener('click', function() {
+                const content = card.querySelector('.step-content');
+                if (card.classList.contains('collapsed')) {
+                    card.classList.remove('collapsed');
+                    content.style.display = 'block';
+                } else {
+                    // card.classList.add('collapsed');
+                    // content.style.display = 'none';
+                }
+            });
+        });
+
+        // Console de bienvenue
+        console.log('%c🚀 Migration XAMPP → LARAGON ', 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 20px; padding: 10px; border-radius: 5px;');
+        console.log('%cGuide créé pour MODE 83 - Formation REMN 2025', 'color: #2563eb; font-size: 12px;');
+    </script>
+</body>
+</html>
